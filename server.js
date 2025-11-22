@@ -9,7 +9,6 @@ const app = express();
 
 //config express.js
 app.use(express.json());
-app.set('port', 3000);
 app.use ((req,res,next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader("Access-Control-Allow-Credentials", "true");
@@ -77,6 +76,3 @@ app.delete('/collection/:collectionName/:id', (req, res, next) => {
 app.listen(3000, () => {
     console.log('Express.js server running at http://localhost:3000');
 });
-
-const port = process.env.PORT || 3000;
-app.listen(port);
